@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthyLife Medical Clinic | Expert Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <i class="fas fa-heart-pulse logo-icon"></i>
+                    <h1>HealthyLife</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#home">Home</a>
+                    <a href="#doctors">Doctors</a>
+                    <a href="#services">Services</a>
+                    <a href="#appointment">Book Appointment</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <button class="btn btn-primary nav-cta" onclick="document.getElementById('appointment').scrollIntoView({behavior: 'smooth'})">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">Since 2010 • Trusted Healthcare</span>
+                <h1>Expert Medical Care<br>With a Human Touch</h1>
+                <p>Book appointments with experienced and caring doctors.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary large" onclick="document.getElementById('appointment').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-calendar-check"></i> Book Appointment Now
+                    </button>
+                    <button class="btn btn-secondary large" onclick="document.getElementById('doctors').scrollIntoView({behavior: 'smooth'})">
+                        Meet Our Doctors
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendation -->
+    <section class="recommendation-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find the Right Doctor</h2>
+                <p>Choose a health service and receive a personalized care recommendation.</p>
+            </div>
+            <div class="recommendation-box">
+                <select id="recService" class="service-select">
+                    <option value="">What service do you need?</option>
+                    <option value="General Consultation">General Consultation</option>
+                    <option value="Pediatrics">Pediatrics Checkup</option>
+                    <option value="Vaccination">Vaccination</option>
+                    <option value="Cardiology Screening">Cardiology Screening</option>
+                    <option value="Diabetes Management">Diabetes Management</option>
+                    <option value="Respiratory Checkup">Respiratory Checkup</option>
+                    <option value="Digestive Health">Digestive Health Consultation</option>
+                    <option value="Endocrinology">Endocrinology Consultation</option>
+                    <option value="Gynaecology Consultation">Gynaecology Consultation</option>
+                </select>
+                <button onclick="recommendDoctor()" class="btn btn-primary">Get Recommendation</button>
+            </div>
+            <div id="recommendationResult" class="rec-result"></div>
+        </div>
+    </section>
+
+    <!-- Appointment -->
+    <section id="appointment" class="appointment-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Book Your Appointment</h2>
+            </div>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age *</label>
+                        <input type="number" id="age" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Preferred Doctor *</label>
+                        <select id="doctor" required onchange="updateServiceOptions()"></select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Service *</label>
+                        <select id="service" required>
+                            <option value="">Select a doctor first</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time *</label>
+                        <select id="time" required>
+                            <option value="">Select Time</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:30 PM">03:30 PM</option>
+                            <option value="04:30 PM">04:30 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Share any special requirements or health concerns"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button id="saveButton" type="submit" class="btn btn-primary large">Confirm Booking</button>
+                    <button id="downloadReceiptBtn" type="button" onclick="downloadReceipt()" class="btn btn-secondary large" disabled>
+                        <i class="fas fa-file-pdf"></i> Download Receipt
+                    </button>
+                </div>
+
+                <div class="manage-appointment">
+                    <h3>Manage or Reschedule</h3>
+                    <p>Enter your booking ID and verification details to load an existing appointment.</p>
+                    <div class="manage-grid">
+                        <div class="form-group">
+                            <label>Booking ID</label>
+                            <input type="text" id="manageAppointmentId" placeholder="HL-123456">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="manageEmail" placeholder="Confirm email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="managePhone" placeholder="Confirm phone">
+                        </div>
+                    </div>
+                    <div class="form-actions manage-actions">
+                        <button type="button" class="btn btn-secondary" onclick="fetchAppointmentById()">Load Appointment</button>
+                        <button type="button" class="btn btn-danger" onclick="cancelAppointment()">Cancel Appointment</button>
+                        <button type="button" class="btn btn-link" onclick="clearManageMode()">Reset</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="successMsg" class="success-message" style="display:none;">
+                <h3>✅ Appointment Confirmed!</h3>
+                <p id="successText"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="doctors-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Expert Doctors</h2>
+                <p>Meet the compassionate professionals delivering thoughtful care and guidance.</p>
+            </div>
+            <div class="doctors-grid" id="doctorsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2>HealthyLife</h2>
+                <p>Trusted healthcare with compassionate care and modern convenience.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p>Phone: <a href="tel:+11234567890">+1 (123) 456-7890</a></p>
+                <p>Email: <a href="mailto:info@healthylifeclinic.com">info@healthylifeclinic.com</a></p>
+            </div>
+            <div class="footer-links">
+                <h3>Follow Us</h3>
+                <p><a href="https://instagram.com/healthylife" target="_blank" rel="noopener">Instagram</a></p>
+                <p><a href="https://linkedin.com/company/healthylife" target="_blank" rel="noopener">LinkedIn</a></p>
+                <p><a href="https://healthylifeclinic.com" target="_blank" rel="noopener">Website</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 HealthyLife Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
